@@ -14,10 +14,6 @@ Slack Bots are created in the slack workspace console. They are backed by a simp
 
 So with that in mind, here's what the interactions might look like. The endpoint is just a massive switch statement based on the `type` of interaction to handle:
 
-> **`shortcut-*`** - These are the types of interactions from triggering a shortcut using the ⚡ button
-> 
-> **`submit-*`** - These are the types of interactions from submitting a dialog
-
 - **`/interactions`**
    - ***`shortcut-join-queue`***
       - Shortcut title: "Join Queue"
@@ -37,6 +33,10 @@ So with that in mind, here's what the interactions might look like. The endpoint
    - ***`submit-request-review`***
       - Triggered after submitting dialog opened by `shortcut-request-review`
       - This is where the queue logic and teammate notifications will be initiated
+
+> **`shortcut-*`** - These are the types of interactions from triggering a shortcut using the ⚡ button
+> 
+> **`submit-*`** - These are the types of interactions from submitting a dialog
 
 <br/>
 
