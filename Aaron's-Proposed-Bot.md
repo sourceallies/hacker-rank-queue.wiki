@@ -8,9 +8,9 @@ Slack Bots are created in the slack workspace console. They are backed by a simp
 - `/interactions` - used to handle the results of forms and shortcuts
 - `/data-sources` - used to populate custom data for fields in forms
 
-If we want to use shortcuts instead of commands (like the existing HackerRank app), we actually don't need to worry about the `/comnmands` endpoint at all!
+> If we want to use shortcuts instead of commands (like the existing HackerRank app), we actually don't need to worry about the `/comnmands` endpoint at all!
 
-Also, with this proposal, there aren't any custom fields to populate lists in forms, so the `/data-sources` endpoint is also not necessary
+> Also, with this proposal, there aren't any custom fields to populate lists in forms, so the `/data-sources` endpoint is also not necessary
 
 So with that in mind, here's what the interactions might look like. The endpoint is just a massive switch statement based on the `type` of interaction to handle:
 
