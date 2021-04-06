@@ -10,6 +10,8 @@ Slack Bots are created in the slack workspace console. They are backed by a simp
 
 If we want to use shortcuts instead of commands (like the existing HackerRank app), we actually don't need to worry about the `/comnmands` endpoint at all!
 
+Also, with this proposal, there aren't any custom fields to populate lists in forms, so the `/data-sources` endpoint is also not necessary
+
 <br/>
 
 ## Flow
@@ -27,6 +29,8 @@ If we want to use shortcuts instead of commands (like the existing HackerRank ap
 
 ### Shortcuts
 
+These are the `type`s of interactions from triggering a shortcut using the ⚡ button.
+
 #### HackerRank Review (`shortcut-request-review`)
 
 This opens a form similar to the existing form, letting the requestor enter the languages used and the due date. When the form is submitted, it triggers the `submit-request-review` interaction
@@ -41,6 +45,8 @@ Unlike the other shortcuts, this doesn't open a form, since there is nothing to 
 
 ### Submissions
 
+These are the `type`s of interactions from submitting a dialog.
+
 #### `submit-request-review`
 
 This is where the queue logic and teammate notifications will be initiated.
@@ -48,9 +54,3 @@ This is where the queue logic and teammate notifications will be initiated.
 #### `submit-join-queue`
 
 The user that submitted the form will be added to the database
-
-<br/>
-
-## `/data-sources`
-
-### `
