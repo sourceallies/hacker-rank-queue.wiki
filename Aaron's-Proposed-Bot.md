@@ -5,10 +5,10 @@ Here is my proposal for what the slack bot would look like.
 Slack Bots are created in the slack workspace console. They are backed by a simple REST backend. These backends have the following endpoints:
 
 - `/commands` - used for slash commands
-- `/interactions` - used to handle the results of forms
+- `/interactions` - used to handle the results of forms and shortcuts
 - `/data-sources` - used to populate custom data for fields in forms
 
-If we want to use shortcuts like the existing HackerRank app, instead of commands, we actually don't need to worry about the `/comnmands` endpoint at all.
+If we want to use shortcuts instead of commands (like the existing HackerRank app), we actually don't need to worry about the `/comnmands` endpoint at all!
 
 <br/>
 
