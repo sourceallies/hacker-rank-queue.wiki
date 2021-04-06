@@ -12,6 +12,32 @@ If we want to use shortcuts instead of commands (like the existing HackerRank ap
 
 Also, with this proposal, there aren't any custom fields to populate lists in forms, so the `/data-sources` endpoint is also not necessary
 
+So with that in mind, here's what the interactions might look like. The endpoint is just a massive switch statement based on the `type` of interaction to handle:
+
+> **`shortcut-*`** - These are the types of interactions from triggering a shortcut using the ⚡ button
+> 
+> **`submit-*`** - These are the types of interactions from submitting a dialog
+
+- **`/interactions`**
+   - ***`shortcut-join-queue`***
+      - Shortcut title: "Join Queue"
+      - This opens a dialog prompting a teammate for the languages they would like to review
+      - When submitted, it triggers the `submit-join-queue` interaction
+   - ***`shortcut-request-review`***
+      - Shortcut title: "Request a Review"
+      - This opens a form similar to the existing form, letting the requestor enter the languages used and the due date
+      - When the form is submitted, it triggers the `submit-request-review` interaction
+   - ***`shortcut-leave-queue`***
+      - Shortcut title: "Leave Queue"
+      - Unlike the other shortcuts, this doesn't open a form, since there is nothing to prompt the user
+      - It updates the queue directly
+   - ***`submit-join-queue`***
+      - Triggered after submitting dialog opened by `shortcut-join-queue`
+      - Appends the teammate to the database and adds them to the end of the queue
+   - ***`submit-request-review`***
+      - Triggered after submitting dialog opened by `shortcut-request-review`
+      - This is where the queue logic and teammate notifications will be initiated
+
 <br/>
 
 ## Flow
@@ -24,33 +50,3 @@ Also, with this proposal, there aren't any custom fields to populate lists in fo
 1. To opt-out of the queue, teammates use the "Leave HackerRank Queue (`leave-queue`)" shortcut
 
 <br/>
-
-## `/interactions`
-
-### Shortcuts
-
-These are the `type`s of interactions from triggering a shortcut using the ⚡ button.
-
-#### HackerRank Review (`shortcut-request-review`)
-
-This opens a form similar to the existing form, letting the requestor enter the languages used and the due date. When the form is submitted, it triggers the `submit-request-review` interaction
-
-#### Join HackerRank Queue (`shortcut-join-queue`)
-
-This opens a dialog prompting a teammate for the languages they would like to review. When submitted, it triggers the `submit-join-queue` interaction.
-
-#### Leave HackerRank Queue (`shortcut-leave-queue`)
-
-Unlike the other shortcuts, this doesn't open a form, since there is nothing to prompt the user instead, it updates the queue directly
-
-### Submissions
-
-These are the `type`s of interactions from submitting a dialog.
-
-#### `submit-request-review`
-
-This is where the queue logic and teammate notifications will be initiated.
-
-#### `submit-join-queue`
-
-The user that submitted the form will be added to the database
